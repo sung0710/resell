@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="theme-color" content="#f7f7f7">
+<title>Resell</title>
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+    margin:0;
+    padding:0;
+    background:#f7f7f7;
+    color:#222;
+    font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    font-weight:300
+}
+body{min-height:100vh}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+
+.app{
+    width:100%;
+    max-width:700px;
+    min-height:100vh;
+    margin:auto;
+    padding:28px 18px 60px
+}
+
+.hidden{display:none!important}
+
+.header{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between
+}
+
+.logo{
+    font-size:23px;
+    font-weight:400;
+    letter-spacing:-.7px
+}
+
+.sub{
+    margin-top:5px;
+    color:#999;
+    font-size:12px
+}
+
+.logout{
+    border:0;
+    background:transparent;
+    color:#999;
+    font-size:12px;
+    padding:5px
+}
+
+.card{
+    margin-top:25px;
+    padding:20px;
+    background:#fff;
+    border:1px solid #e8e8e8;
+    border-radius:12px
+}
+
+.title{
+    font-size:17px;
+    font-weight:400
+}
+
+.input{
+    width:100%;
+    height:46px;
+    margin-top:10px;
+    padding:0 13px;
+    border:1px solid #e5e5e5;
+    border-radius:8px;
+    background:#fafafa;
+    outline:none;
+    font-size:14px;
+    font-weight:300
+}
+
+textarea.input{
+    height:80px;
+    padding:12px 13px;
+    resize:vertical
+}
+
+.input:focus{
+    background:#fff;
+    border-color:#999
+}
+
+.label{
+    display:block;
+    margin-top:16px;
+    color:#666;
+    font-size:12px
+}
+
+.button{
+    width:100%;
+    height:46px;
+    margin-top:12px;
+    border:0;
+    border-radius:8px;
+    background:#222;
+    color:#fff;
+    font-size:13px;
+    font-weight:300
+}
+
+.button:active{opacity:.7}
+.button:disabled{opacity:.4}
+.secondary{background:#f1f1f1;color:#555}
+.danger{background:#fff0f0;color:#c0392b}
+
+.message{
+    margin-top:12px;
+    color:#888;
+    font-size:12px;
+    line-height:1.6;
+    white-space:pre-wrap
+}
+
+.success{color:#2d7a46}
+.error{color:#c0392b}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin-top:15px
+}
+
+.stat{
+    padding:15px;
+    border-radius:10px;
+    background:#f7f7f7
+}
+
+.stat-label{
+    color:#999;
+    font-size:11px
+}
+
+.stat-value{
+    margin-top:7px;
+    font-size:19px;
+    font-weight:400;
+    word-break:break-all
+}
+
+.month-controls{
+    display:grid;
+    grid-template-columns:80px 1fr 80px;
+    gap:8px;
+    align-items:center;
+    margin-top:15px
+}
+
+.month-title{
+    text-align:center;
+    font-size:15px;
+    font-weight:400
+}
+
+.month-stats{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin-top:10px
+}
+
+.small-button{
+    height:38px;
+    border:0;
+    border-radius:7px;
+    background:#f1f1f1;
+    color:#555;
+    font-size:11px
+}
+
+.product{
+    margin-top:12px;
+    padding:16px;
+    border:1px solid #e8e8e8;
+    border-radius:10px;
+    background:#fff
+}
+
+.product-top{
+    display:flex;
+    justify-content:space-between;
+    gap:10px
+}
+
+.product-name{
+    font-size:15px;
+    font-weight:400;
+    word-break:break-word
+}
+
+.status{
+    flex-shrink:0;
+    padding:5px 8px;
+    border-radius:20px;
+    background:#f1f1f1;
+    color:#777;
+    font-size:10px
+}
+
+.status.sold{
+    background:#e9f6ed;
+    color:#2d7a46
+}
+
+.status.cancel{
+    background:#fff0f0;
+    color:#c0392b
+}
+
+.product-info{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:8px;
+    margin-top:15px
+}
+
+.info{
+    padding:10px;
+    background:#f8f8f8;
+    border-radius:7px
+}
+
+.info-label{
+    color:#999;
+    font-size:10px
+}
+
+.info-value{
+    margin-top:4px;
+    font-size:13px
+}
+
+.profit{
+    color:#222;
+    font-weight:400
+}
+
+.profit.negative{
+    color:#c0392b
+}
+
+.product-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    margin-top:12px
+}
+
+.small-button.delete{
+    background:#fff0f0;
+    color:#c0392b
+}
+
+.modal{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    display:flex;
+    align-items:flex-end;
+    justify-content:center;
+    background:rgba(0,0,0,.35)
+}
+
+.modal-box{
+    width:100%;
+    max-width:700px;
+    max-height:90vh;
+    overflow-y:auto;
+    padding:25px 20px 35px;
+    background:#fff;
+    border-radius:18px 18px 0 0
+}
+
+.modal-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between
+}
+
+.close{
+    border:0;
+    background:transparent;
+    color:#888;
+    font-size:22px
+}
+
+.empty{
+    padding:35px 10px;
+    text-align:center;
+    color:#aaa;
+    font-size:12px;
+    line-height:1.7
+}
+
+@media(min-width:600px){
+    .app{padding:40px 25px 70px}
+    .stats{grid-template-columns:repeat(4,1fr)}
+    .product-info{grid-template-columns:repeat(4,1fr)}
+    .modal{
+        align-items:center;
+        padding:20px
+    }
+    .modal-box{border-radius:15px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- 로그인 -->
+<div id="loginScreen" class="card">
+
+    <div class="logo">Resell</div>
+    <div class="sub">리셀 수익 관리</div>
+
+    <div class="title" style="margin-top:30px">
+        로그인
+    </div>
+
+    <input
+        id="email"
+        class="input"
+        type="email"
+        placeholder="이메일"
+        autocomplete="email">
+
+    <input
+        id="password"
+        class="input"
+        type="password"
+        placeholder="비밀번호"
+        autocomplete="current-password">
+
+    <button
+        id="loginButton"
+        class="button"
+        onclick="login()">
+        로그인
+    </button>
+
+    <button
+        id="signupButton"
+        class="button secondary"
+        onclick="signup()">
+        회원가입
+    </button>
+
+    <div id="loginMessage" class="message"></div>
+
+</div>
+
+
+<!-- 메인 -->
+<div id="mainScreen" class="hidden">
+
+    <div class="header">
+
+        <div>
+            <div class="logo">Resell</div>
+            <div class="sub">리셀 수익 관리</div>
+        </div>
+
+        <button
+            class="logout"
+            onclick="logout()">
+            로그아웃
+        </button>
+
+    </div>
+
+
+    <!-- 전체 대시보드 -->
+    <div class="card">
+
+        <div class="title">대시보드</div>
+
+        <div id="userEmail" class="message"></div>
+
+        <div class="stats">
+
+            <div class="stat">
+                <div class="stat-label">등록 상품</div>
+                <div id="statProducts" class="stat-value">0</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">판매완료</div>
+                <div id="statSold" class="stat-value">0</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">총 매출</div>
+                <div id="statSales" class="stat-value">0원</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">총 순수익</div>
+                <div id="statProfit" class="stat-value">0원</div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- 월별 수익 -->
+    <div class="card">
+
+        <div class="title">월별 수익</div>
+
+        <div class="month-controls">
+
+            <button
+                class="small-button"
+                onclick="changeMonth(-1)">
+                ‹ 이전
+            </button>
+
+            <div
+                id="monthTitle"
+                class="month-title">
+                -
+            </div>
+
+            <button
+                class="small-button"
+                onclick="changeMonth(1)">
+                다음 ›
+            </button>
+
+        </div>
+
+        <div class="month-stats">
+
+            <div class="stat">
+                <div class="stat-label">판매완료</div>
+                <div
+                    id="monthSold"
+                    class="stat-value">
+                    0건
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">매출</div>
+                <div
+                    id="monthSales"
+                    class="stat-value">
+                    0원
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">총 비용</div>
+                <div
+                    id="monthCost"
+                    class="stat-value">
+                    0원
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-label">순수익</div>
+                <div
+                    id="monthProfit"
+                    class="stat-value">
+                    0원
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- 상품 등록 -->
+    <button
+        class="button"
+        onclick="openProductModal()">
+        + 상품 등록
+    </button>
+
+
+    <!-- 상품 목록 -->
+    <div class="card">
+
+        <div class="title">상품 목록</div>
+
+        <input
+            id="searchInput"
+            class="input"
+            type="search"
+            placeholder="상품명 검색"
+            oninput="renderProducts()">
+
+        <div id="productList"></div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- 상품 모달 -->
+<div
+    id="productModal"
+    class="modal hidden">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+
+            <div
+                id="modalTitle"
+                class="title">
+                상품 등록
+            </div>
+
+            <button
+                class="close"
+                onclick="closeProductModal()">
+                ×
+            </button>
+
+        </div>
+
+
+        <input
+            type="hidden"
+            id="editProductId">
+
+
+        <label class="label">
+            상품명
+        </label>
+
+        <input
+            id="productName"
+            class="input"
+            type="text"
+            placeholder="예: 나이키 덩크">
+
+
+        <label class="label">
+            매입가
+        </label>
+
+        <input
+            id="purchasePrice"
+            class="input"
+            type="number"
+            inputmode="numeric"
+            placeholder="0">
+
+
+        <label class="label">
+            판매가
+        </label>
+
+        <input
+            id="salePrice"
+            class="input"
+            type="number"
+            inputmode="numeric"
+            placeholder="0">
+
+
+        <label class="label">
+            배송비
+        </label>
+
+        <input
+            id="shippingCost"
+            class="input"
+            type="number"
+            inputmode="numeric"
+            placeholder="0">
+
+
+        <label class="label">
+            플랫폼 수수료
+        </label>
+
+        <input
+            id="fee"
+            class="input"
+            type="number"
+            inputmode="numeric"
+            placeholder="0">
+
+
+        <label class="label">
+            기타 비용
+        </label>
+
+        <input
+            id="otherCost"
+            class="input"
+            type="number"
+            inputmode="numeric"
+            placeholder="0">
+
+
+        <label class="label">
+            상태
+        </label>
+
+        <select
+            id="status"
+            class="input"
+            onchange="handleStatusChange()">
+
+            <option value="판매중">
+                판매중
+            </option>
+
+            <option value="판매완료">
+                판매완료
+            </option>
+
+            <option value="보류">
+                보류
+            </option>
+
+            <option value="취소">
+                취소
+            </option>
+
+        </select>
+
+
+        <label class="label">
+            구매일
+        </label>
+
+        <input
+            id="purchasedAt"
+            class="input"
+            type="date">
+
+
+        <label class="label">
+            판매일
+        </label>
+
+        <input
+            id="soldAt"
+            class="input"
+            type="date">
+
+
+        <label class="label">
+            메모
+        </label>
+
+        <textarea
+            id="notes"
+            class="input"
+            placeholder="상품에 대한 메모"></textarea>
+
+
+        <button
+            id="saveButton"
+            class="button"
+            onclick="saveProduct()">
+            상품 저장
+        </button>
+
+        <button
+            class="button secondary"
+            onclick="closeProductModal()">
+            취소
+        </button>
+
+        <div
+            id="productMessage"
+            class="message">
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+
+/* ==================================================
+   SUPABASE
+================================================== */
+
+const SUPABASE_URL =
+    "https://ciszbvsrwvxqbvgyckzs.supabase.co";
+
+const SUPABASE_KEY =
+    "sb_publishable_CtNGiY8owF4wilxpdMuusg_muRz3bHl";
+
+let supabaseClient = null;
+let currentUser = null;
+let products = [];
+
+let selectedMonth = new Date();
+
+
+/* ==================================================
+   SUPABASE 초기화
+================================================== */
+
+function initializeSupabase(){
+
+    if(!window.supabase){
+
+        alert(
+            "Supabase 라이브러리를 불러오지 못했습니다."
+        );
+
+        return false;
+    }
+
+    try{
+
+        supabaseClient =
+            window.supabase.createClient(
+                SUPABASE_URL,
+                SUPABASE_KEY
+            );
+
+        return true;
+
+    }catch(error){
+
+        alert(
+            "Supabase 초기화 오류:\n" +
+            error.message
+        );
+
+        return false;
+    }
+}
+
+
+/* ==================================================
+   회원가입
+================================================== */
+
+async function signup(){
+
+    const email =
+        document
+        .getElementById("email")
+        .value
+        .trim();
+
+    const password =
+        document
+        .getElementById("password")
+        .value;
+
+    if(!email || !password){
+
+        showLoginMessage(
+            "이메일과 비밀번호를 입력해주세요.",
+            true
+        );
+
+        return;
+    }
+
+    if(password.length < 6){
+
+        showLoginMessage(
+            "비밀번호는 6자 이상이어야 합니다.",
+            true
+        );
+
+        return;
+    }
+
+    setLoginButtons(true);
+
+    try{
+
+        const {data,error} =
+            await supabaseClient.auth.signUp({
+                email,
+                password
+            });
+
+        if(error){
+
+            showLoginMessage(
+                error.message,
+                true
+            );
+
+            return;
+        }
+
+        if(!data.session){
+
+            showLoginMessage(
+                "회원가입 완료!\n" +
+                "이메일 인증이 필요한 경우 인증 후 로그인해주세요.",
+                false
+            );
+
+        }else{
+
+            currentUser = data.user;
+
+            showMainScreen();
+
+            await loadProducts();
+        }
+
+    }catch(error){
+
+        showLoginMessage(
+            error.message,
+            true
+        );
+
+    }finally{
+
+        setLoginButtons(false);
+    }
+}
+
+
+/* ==================================================
+   로그인
+================================================== */
+
+async function login(){
+
+    const email =
+        document
+        .getElementById("email")
+        .value
+        .trim();
+
+    const password =
+        document
+        .getElementById("password")
+        .value;
+
+    if(!email || !password){
+
+        showLoginMessage(
+            "이메일과 비밀번호를 입력해주세요.",
+            true
+        );
+
+        return;
+    }
+
+    setLoginButtons(true);
+
+    try{
+
+        const {data,error} =
+            await supabaseClient.auth
+            .signInWithPassword({
+                email,
+                password
+            });
+
+        if(error){
+
+            showLoginMessage(
+                error.message,
+                true
+            );
+
+            return;
+        }
+
+        currentUser = data.user;
+
+        showMainScreen();
+
+        await loadProducts();
+
+    }catch(error){
+
+        showLoginMessage(
+            error.message,
+            true
+        );
+
+    }finally{
+
+        setLoginButtons(false);
+    }
+}
+
+
+/* ==================================================
+   현재 사용자
+================================================== */
+
+async function checkUser(){
+
+    try{
+
+        const {data,error} =
+            await supabaseClient.auth.getUser();
+
+        if(!error && data && data.user){
+
+            currentUser = data.user;
+
+            showMainScreen();
+
+            await loadProducts();
+        }
+
+    }catch(error){
+
+        console.error(error);
+    }
+}
+
+
+/* ==================================================
+   메인 화면
+================================================== */
+
+function showMainScreen(){
+
+    document
+    .getElementById("loginScreen")
+    .classList.add("hidden");
+
+    document
+    .getElementById("mainScreen")
+    .classList.remove("hidden");
+
+    document
+    .getElementById("userEmail")
+    .textContent =
+        currentUser
+        ? currentUser.email
+        : "";
+}
+
+
+/* ==================================================
+   로그아웃
+================================================== */
+
+async function logout(){
+
+    await supabaseClient.auth.signOut();
+
+    currentUser = null;
+    products = [];
+
+    document
+    .getElementById("mainScreen")
+    .classList.add("hidden");
+
+    document
+    .getElementById("loginScreen")
+    .classList.remove("hidden");
+
+    document
+    .getElementById("password")
+    .value = "";
+}
+
+
+/* ==================================================
+   상품 불러오기
+================================================== */
+
+async function loadProducts(){
+
+    if(!currentUser){
+        return;
+    }
+
+    const {data,error} =
+        await supabaseClient
+        .from("products")
+        .select("*")
+        .eq(
+            "user_id",
+            currentUser.id
+        )
+        .order(
+            "created_at",
+            {
+                ascending:false
+            }
+        );
+
+    if(error){
+
+        console.error(error);
+
+        document
+        .getElementById("productList")
+        .innerHTML = `
+            <div class="empty">
+                상품을 불러오지 못했습니다.<br>
+                ${escapeHtml(error.message)}
+            </div>
+        `;
+
+        return;
+    }
+
+    products = data || [];
+
+    renderProducts();
+
+    updateDashboard();
+}
+
+
+/* ==================================================
+   상품 저장
+   등록 + 수정
+================================================== */
+
+async function saveProduct(){
+
+    const name =
+        document
+        .getElementById("productName")
+        .value
+        .trim();
+
+    if(!name){
+
+        showProductMessage(
+            "상품명을 입력해주세요.",
+            true
+        );
+
+        return;
+    }
+
+
+    const productData = {
+
+        name:name,
+
+        purchase_price:
+            numberValue("purchasePrice"),
+
+        sale_price:
+            numberValue("salePrice"),
+
+        shipping_cost:
+            numberValue("shippingCost"),
+
+        fee:
+            numberValue("fee"),
+
+        other_cost:
+            numberValue("otherCost"),
+
+        status:
+            document
+            .getElementById("status")
+            .value,
+
+        purchased_at:
+            document
+            .getElementById("purchasedAt")
+            .value || null,
+
+        sold_at:
+            document
+            .getElementById("soldAt")
+            .value || null,
+
+        notes:
+            document
+            .getElementById("notes")
+            .value
+            .trim()
+    };
+
+
+    const editId =
+        document
+        .getElementById("editProductId")
+        .value
+        .trim();
+
+
+    const saveButton =
+        document
+        .getElementById("saveButton");
+
+    saveButton.disabled = true;
+
+
+    try{
+
+        let result;
+
+
+        /* 수정 */
+
+        if(editId){
+
+            result =
+                await supabaseClient
+                .from("products")
+                .update(productData)
+                .eq("id",editId)
+                .eq(
+                    "user_id",
+                    currentUser.id
+                )
+                .select()
+                .single();
+
+        }
+
+
+        /* 신규 등록 */
+
+        else{
+
+            result =
+                await supabaseClient
+                .from("products")
+                .insert({
+                    ...productData,
+                    user_id:
+                        currentUser.id
+                })
+                .select()
+                .single();
+        }
+
+
+        if(result.error){
+
+            console.error(
+                "상품 저장 오류:",
+                result.error
+            );
+
+            showProductMessage(
+                "저장 실패:\n" +
+                result.error.message,
+                true
+            );
+
+            return;
+        }
+
+
+        closeProductModal();
+
+        await loadProducts();
+
+
+    }catch(error){
+
+        console.error(error);
+
+        showProductMessage(
+            "오류:\n" + error.message,
+            true
+        );
+
+    }finally{
+
+        saveButton.disabled = false;
+    }
+}
+
+
+/* ==================================================
+   상품 삭제
+================================================== */
+
+async function deleteProduct(id){
+
+    const product =
+        products.find(
+            p =>
+                String(p.id) ===
+                String(id)
+        );
+
+    if(!product){
+
+        alert(
+            "상품 정보를 찾을 수 없습니다."
+        );
+
+        return;
+    }
+
+
+    if(
+        !confirm(
+            `"${product.name}" 상품을 삭제할까요?`
+        )
+    ){
+
+        return;
+    }
+
+
+    try{
+
+        const {data,error} =
+            await supabaseClient
+            .from("products")
+            .delete()
+            .eq(
+                "id",
+                id
+            )
+            .eq(
+                "user_id",
+                currentUser.id
+            )
+            .select("id");
+
+
+        if(error){
+
+            console.error(
+                "삭제 오류:",
+                error
+            );
+
+            alert(
+                "삭제 실패:\n" +
+                error.message
+            );
+
+            return;
+        }
+
+
+        /*
+         * RLS 때문에 삭제 요청은 성공했지만
+         * 실제 삭제된 행이 0개인 경우 확인
+         */
+
+        if(!data || data.length === 0){
+
+            alert(
+                "상품이 삭제되지 않았습니다.\n\n" +
+                "Supabase의 products 테이블에서 " +
+                "DELETE RLS 정책을 확인해주세요."
+            );
+
+            return;
+        }
+
+
+        await loadProducts();
+
+
+    }catch(error){
+
+        console.error(error);
+
+        alert(
+            "삭제 오류:\n" +
+            error.message
+        );
+    }
+}
+
+
+/* ==================================================
+   상품 수정 모달
+================================================== */
+
+function editProduct(id){
+
+    const product =
+        products.find(
+            p =>
+                String(p.id) ===
+                String(id)
+        );
+
+
+    if(!product){
+
+        alert(
+            "상품 정보를 찾을 수 없습니다."
+        );
+
+        return;
+    }
+
+
+    document
+    .getElementById("modalTitle")
+    .textContent =
+        "상품 수정";
+
+
+    document
+    .getElementById("editProductId")
+    .value =
+        String(product.id);
+
+
+    document
+    .getElementById("productName")
+    .value =
+        product.name || "";
+
+
+    document
+    .getElementById("purchasePrice")
+    .value =
+        product.purchase_price ?? 0;
+
+
+    document
+    .getElementById("salePrice")
+    .value =
+        product.sale_price ?? 0;
+
+
+    document
+    .getElementById("shippingCost")
+    .value =
+        product.shipping_cost ?? 0;
+
+
+    document
+    .getElementById("fee")
+    .value =
+        product.fee ?? 0;
+
+
+    document
+    .getElementById("otherCost")
+    .value =
+        product.other_cost ?? 0;
+
+
+    document
+    .getElementById("status")
+    .value =
+        product.status || "판매중";
+
+
+    document
+    .getElementById("purchasedAt")
+    .value =
+        normalizeDate(
+            product.purchased_at
+        );
+
+
+    document
+    .getElementById("soldAt")
+    .value =
+        normalizeDate(
+            product.sold_at
+        );
+
+
+    document
+    .getElementById("notes")
+    .value =
+        product.notes || "";
+
+
+    document
+    .getElementById("productMessage")
+    .textContent = "";
+
+
+    document
+    .getElementById("productModal")
+    .classList.remove("hidden");
+}
+
+
+/* ==================================================
+   날짜 정리
+================================================== */
+
+function normalizeDate(value){
+
+    if(!value){
+        return "";
+    }
+
+    return String(value).slice(0,10);
+}
+
+
+/* ==================================================
+   상품 등록 모달
+================================================== */
+
+function openProductModal(){
+
+    document
+    .getElementById("modalTitle")
+    .textContent =
+        "상품 등록";
+
+
+    document
+    .getElementById("editProductId")
+    .value = "";
+
+
+    document
+    .getElementById("productName")
+    .value = "";
+
+
+    document
+    .getElementById("purchasePrice")
+    .value = "";
+
+
+    document
+    .getElementById("salePrice")
+    .value = "";
+
+
+    document
+    .getElementById("shippingCost")
+    .value = "";
+
+
+    document
+    .getElementById("fee")
+    .value = "";
+
+
+    document
+    .getElementById("otherCost")
+    .value = "";
+
+
+    document
+    .getElementById("status")
+    .value =
+        "판매중";
+
+
+    document
+    .getElementById("purchasedAt")
+    .value = "";
+
+
+    document
+    .getElementById("soldAt")
+    .value = "";
+
+
+    document
+    .getElementById("notes")
+    .value = "";
+
+
+    document
+    .getElementById("productMessage")
+    .textContent = "";
+
+
+    document
+    .getElementById("productModal")
+    .classList.remove("hidden");
+}
+
+
+/* ==================================================
+   모달 닫기
+================================================== */
+
+function closeProductModal(){
+
+    document
+    .getElementById("productModal")
+    .classList.add("hidden");
+}
+
+
+/* ==================================================
+   판매완료 자동 판매일
+================================================== */
+
+function handleStatusChange(){
+
+    const status =
+        document
+        .getElementById("status")
+        .value;
+
+    const soldAt =
+        document
+        .getElementById("soldAt");
+
+
+    if(
+        status === "판매완료" &&
+        !soldAt.value
+    ){
+
+        const d = new Date();
+
+        soldAt.value =
+            d.getFullYear() +
+            "-" +
+            String(
+                d.getMonth()+1
+            ).padStart(2,"0") +
+            "-" +
+            String(
+                d.getDate()
+            ).padStart(2,"0");
+    }
+}
+
+
+/* ==================================================
+   상품 렌더링
+================================================== */
+
+function renderProducts(){
+
+    const container =
+        document
+        .getElementById("productList");
+
+
+    const keyword =
+        document
+        .getElementById("searchInput")
+        .value
+        .trim()
+        .toLowerCase();
+
+
+    const filtered =
+        products.filter(
+            product =>
+                !keyword ||
+                String(
+                    product.name || ""
+                )
+                .toLowerCase()
+                .includes(keyword)
+        );
+
+
+    if(!filtered.length){
+
+        container.innerHTML = `
+            <div class="empty">
+                등록된 상품이 없습니다.<br>
+                "+ 상품 등록" 버튼으로 시작하세요.
+            </div>
+        `;
+
+        return;
+    }
+
+
+    container.innerHTML =
+        filtered
+        .map(productCard)
+        .join("");
+}
+
+
+/* ==================================================
+   상품 카드
+================================================== */
+
+function productCard(product){
+
+    const purchase =
+        Number(
+            product.purchase_price
+        ) || 0;
+
+
+    const sale =
+        Number(
+            product.sale_price
+        ) || 0;
+
+
+    const shipping =
+        Number(
+            product.shipping_cost
+        ) || 0;
+
+
+    const fee =
+        Number(
+            product.fee
+        ) || 0;
+
+
+    const other =
+        Number(
+            product.other_cost
+        ) || 0;
+
+
+    const totalCost =
+        purchase +
+        shipping +
+        fee +
+        other;
+
+
+    const profit =
+        sale -
+        totalCost;
+
+
+    const margin =
+        sale > 0
+        ? profit / sale * 100
+        : 0;
+
+
+    let statusClass = "";
+
+
+    if(
+        product.status ===
+        "판매완료"
+    ){
+
+        statusClass = "sold";
+    }
+
+
+    if(
+        product.status ===
+        "취소"
+    ){
+
+        statusClass = "cancel";
+    }
+
+
+    return `
+
+        <div class="product">
+
+            <div class="product-top">
+
+                <div class="product-name">
+                    ${escapeHtml(
+                        product.name
+                    )}
+                </div>
+
+                <div
+                    class="status ${statusClass}">
+                    ${escapeHtml(
+                        product.status ||
+                        "판매중"
+                    )}
+                </div>
+
+            </div>
+
+
+            <div class="product-info">
+
+                <div class="info">
+                    <div class="info-label">
+                        매입가
+                    </div>
+
+                    <div class="info-value">
+                        ${money(purchase)}
+                    </div>
+                </div>
+
+
+                <div class="info">
+                    <div class="info-label">
+                        판매가
+                    </div>
+
+                    <div class="info-value">
+                        ${money(sale)}
+                    </div>
+                </div>
+
+
+                <div class="info">
+                    <div class="info-label">
+                        총 비용
+                    </div>
+
+                    <div class="info-value">
+                        ${money(totalCost)}
+                    </div>
+                </div>
+
+
+                <div class="info">
+
+                    <div class="info-label">
+                        순수익
+                    </div>
+
+                    <div
+                        class="
+                            info-value
+                            profit
+                            ${profit < 0 ? "negative" : ""}
+                        ">
+
+                        ${money(profit)}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="message">
+
+                수익률
+                ${margin.toFixed(1)}%
+
+                ${
+                    product.notes
+                    ? "<br>" +
+                      escapeHtml(
+                          product.notes
+                      )
+                    : ""
+                }
+
+            </div>
+
+
+            <div class="product-actions">
+
+                <button
+                    class="small-button"
+                    onclick="editProduct('${String(product.id)}')">
+
+                    수정
+
+                </button>
+
+
+                <button
+                    class="small-button delete"
+                    onclick="deleteProduct('${String(product.id)}')">
+
+                    삭제
+
+                </button>
+
+            </div>
+
+        </div>
+
+    `;
+}
+
+
+/* ==================================================
+   수익 계산
+================================================== */
+
+function calculateProfit(product){
+
+    const sale =
+        Number(
+            product.sale_price
+        ) || 0;
+
+    const purchase =
+        Number(
+            product.purchase_price
+        ) || 0;
+
+    const shipping =
+        Number(
+            product.shipping_cost
+        ) || 0;
+
+    const fee =
+        Number(
+            product.fee
+        ) || 0;
+
+    const other =
+        Number(
+            product.other_cost
+        ) || 0;
+
+
+    return (
+        sale -
+        purchase -
+        shipping -
+        fee -
+        other
+    );
+}
+
+
+/* ==================================================
+   전체 대시보드
+================================================== */
+
+function updateDashboard(){
+
+    const soldProducts =
+        products.filter(
+            p =>
+                p.status ===
+                "판매완료"
+        );
+
+
+    let totalSales = 0;
+    let totalProfit = 0;
+
+
+    soldProducts.forEach(
+        product => {
+
+            totalSales +=
+                Number(
+                    product.sale_price
+                ) || 0;
+
+            totalProfit +=
+                calculateProfit(
+                    product
+                );
+        }
+    );
+
+
+    document
+    .getElementById("statProducts")
+    .textContent =
+        products.length;
+
+
+    document
+    .getElementById("statSold")
+    .textContent =
+        soldProducts.length;
+
+
+    document
+    .getElementById("statSales")
+    .textContent =
+        money(totalSales);
+
+
+    document
+    .getElementById("statProfit")
+    .textContent =
+        money(totalProfit);
+
+
+    updateMonthlyDashboard();
+}
+
+
+/* ==================================================
+   월 키
+================================================== */
+
+function getMonthKey(value){
+
+    if(!value){
+        return "";
+    }
+
+    const d =
+        new Date(value);
+
+
+    if(
+        Number.isNaN(
+            d.getTime()
+        )
+    ){
+
+        return "";
+    }
+
+
+    return (
+        d.getFullYear() +
+        "-" +
+        String(
+            d.getMonth()+1
+        ).padStart(2,"0")
+    );
+}
+
+
+/* ==================================================
+   월별 수익
+================================================== */
+
+function updateMonthlyDashboard(){
+
+    const year =
+        selectedMonth.getFullYear();
+
+    const month =
+        selectedMonth.getMonth();
+
+
+    const key =
+        year +
+        "-" +
+        String(
+            month + 1
+        ).padStart(2,"0");
+
+
+    document
+    .getElementById("monthTitle")
+    .textContent =
+        `${year}년 ${month+1}월`;
+
+
+    const sold =
+        products.filter(
+            product => {
+
+                if(
+                    product.status !==
+                    "판매완료"
+                ){
+
+                    return false;
+                }
+
+
+                const date =
+                    product.sold_at ||
+                    product.purchased_at;
+
+
+                return (
+                    getMonthKey(date) ===
+                    key
+                );
+            }
+        );
+
+
+    let sales = 0;
+    let cost = 0;
+    let profit = 0;
+
+
+    sold.forEach(
+        product => {
+
+            const purchase =
+                Number(
+                    product.purchase_price
+                ) || 0;
+
+            const shipping =
+                Number(
+                    product.shipping_cost
+                ) || 0;
+
+            const fee =
+                Number(
+                    product.fee
+                ) || 0;
+
+            const other =
+                Number(
+                    product.other_cost
+                ) || 0;
+
+            const sale =
+                Number(
+                    product.sale_price
+                ) || 0;
+
+
+            sales += sale;
+
+            cost +=
+                purchase +
+                shipping +
+                fee +
+                other;
+
+            profit +=
+                calculateProfit(
+                    product
+                );
+        }
+    );
+
+
+    document
+    .getElementById("monthSold")
+    .textContent =
+        `${sold.length}건`;
+
+
+    document
+    .getElementById("monthSales")
+    .textContent =
+        money(sales);
+
+
+    document
+    .getElementById("monthCost")
+    .textContent =
+        money(cost);
+
+
+    document
+    .getElementById("monthProfit")
+    .textContent =
+        money(profit);
+}
+
+
+/* ==================================================
+   월 변경
+================================================== */
+
+function changeMonth(delta){
+
+    selectedMonth =
+        new Date(
+            selectedMonth.getFullYear(),
+            selectedMonth.getMonth() + delta,
+            1
+        );
+
+
+    updateMonthlyDashboard();
+}
+
+
+/* ==================================================
+   숫자
+================================================== */
+
+function numberValue(id){
+
+    return (
+        Number(
+            document
+            .getElementById(id)
+            .value
+        ) || 0
+    );
+}
+
+
+/* ==================================================
+   돈 표시
+================================================== */
+
+function money(value){
+
+    return (
+        Math.round(
+            Number(value) || 0
+        )
+        .toLocaleString("ko-KR") +
+        "원"
+    );
+}
+
+
+/* ==================================================
+   HTML 보안
+================================================== */
+
+function escapeHtml(value){
+
+    return String(
+        value || ""
+    )
+    .replace(
+        /&/g,
+        "&amp;"
+    )
+    .replace(
+        /</g,
+        "&lt;"
+    )
+    .replace(
+        />/g,
+        "&gt;"
+    )
+    .replace(
+        /"/g,
+        "&quot;"
+    )
+    .replace(
+        /'/g,
+        "&#039;"
+    );
+}
+
+
+/* ==================================================
+   로그인 메시지
+================================================== */
+
+function showLoginMessage(
+    text,
+    error = false
+){
+
+    const element =
+        document
+        .getElementById(
+            "loginMessage"
+        );
+
+
+    element.textContent = text;
+
+
+    element.className =
+        error
+        ? "message error"
+        : "message success";
+}
+
+
+/* ==================================================
+   상품 메시지
+================================================== */
+
+function showProductMessage(
+    text,
+    error = false
+){
+
+    const element =
+        document
+        .getElementById(
+            "productMessage"
+        );
+
+
+    element.textContent = text;
+
+
+    element.className =
+        error
+        ? "message error"
+        : "message success";
+}
+
+
+/* ==================================================
+   로그인 버튼
+================================================== */
+
+function setLoginButtons(
+    disabled
+){
+
+    document
+    .getElementById(
+        "loginButton"
+    )
+    .disabled =
+        disabled;
+
+
+    document
+    .getElementById(
+        "signupButton"
+    )
+    .disabled =
+        disabled;
+}
+
+
+/* ==================================================
+   시작
+================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    async function(){
+
+        const connected =
+            initializeSupabase();
+
+
+        if(!connected){
+            return;
+        }
+
+
+        await checkUser();
+
+    }
+);
+
+</script>
+
+</body>
+</html>
